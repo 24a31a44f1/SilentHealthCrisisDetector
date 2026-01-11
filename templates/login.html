@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Provider Login | Silent Health Crisis Detector</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            margin: 0; display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; background-color: #f4f8ff;
+        }
+        .form-card {
+            background: #ffffff; padding: 50px; border-radius: 40px; width: 100%; max-width: 450px;
+            box-shadow: 0 15px 40px rgba(0, 0, 139, 0.1); border-top: 10px solid #0000CD; text-align: center;
+        }
+        .form-card h1 { color: #00008B; margin-bottom: 30px; }
+        .input-group { text-align: left; margin-bottom: 25px; display: flex; flex-direction: column; }
+        .input-group label { font-weight: 700; color: #00008B; margin-bottom: 10px; }
+        .input-group input { padding: 14px; border: 2px solid #e1e8f0; border-radius: 15px; outline: none; }
+        .input-group input:focus { border-color: #0000CD; }
+        .action-btn {
+            width: 100%; padding: 18px; background: #0000CD; color: white;
+            border: none; border-radius: 15px; font-weight: 800; cursor: pointer; transition: 0.3s;
+        }
+        .action-btn:hover { background: #00008B; transform: scale(1.02); }
+        .footer-link { margin-top: 20px; display: block; color: #5c6b89; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="form-card">
+        <h1><i class="fas fa-user-lock"></i> Provider Login</h1>
+        <form action="/login" method="POST">
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="Your registered email" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="pass" placeholder="Your password" required>
+            </div>
+            <button type="submit" class="action-btn">Secure Login</button>
+        </form>
+        <a href="/signup" class="footer-link">Need an account? Register facility</a>
+    </div>
+</body>
+</html>

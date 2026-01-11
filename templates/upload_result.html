@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batch Analysis Results | Silent Health Crisis</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        :root {
+            --medical-blue: #2563eb;
+            --dark-navy: #0f172a;
+            --glass-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            /* Matching the soft clinical gradient from the dashboard */
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Glassmorphism Card Style */
+        .result-container {
+            width: 100%;
+            max-width: 1100px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 35px;
+            padding: 50px 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            text-align: center;
+        }
+
+        /* Icon Orb matching dashboard style */
+        .icon-orb {
+            width: 70px;
+            height: 70px;
+            background: #eff6ff;
+            color: var(--medical-blue);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 20px;
+        }
+
+        h1 {
+            color: var(--dark-navy);
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .table-wrapper {
+            margin-top: 40px;
+            overflow-x: auto;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #475569;
+            padding: 20px;
+            text-align: left;
+            font-weight: 700;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        td {
+            padding: 18px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            color: #1e293b;
+            font-size: 0.95rem;
+        }
+
+        /* Risk Badges matching result.html and dashboard alerts */
+        .risk-badge {
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+        }
+
+        .high-risk { 
+            background: #fee2e2; 
+            color: #dc2626; 
+            border: 1px solid #fecaca;
+        }
+        
+        .low-risk { 
+            background: #e0f2fe; 
+            color: var(--medical-blue); 
+            border: 1px solid #bae6fd;
+        }
+
+        /* Action Button matching dashboard UI */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 40px;
+            background: var(--medical-blue);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: 800;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-back:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="result-container">
+        <header>
+            <div class="icon-orb">
+                <i class="fas fa-clipboard-check"></i>
+            </div>
+            <h1>Batch Analysis Complete</h1>
+            <p style="color: #64748b; font-size: 1.1rem;">Clinical records have been successfully screened by the AI model.</p>
+        </header>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Glucose (mg/dL)</th>
+                        <th>Cholesterol (mg/dL)</th>
+                        <th>Vitals (BP)</th>
+                        <th>AI Risk Assessment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in results %}
+                    <tr>
+                        <td style="font-weight: 700;">#{{ row.id }}</td>
+                        <td>{{ row.glucose }}</td>
+                        <td>{{ row.cholesterol }}</td>
+                        <td>{{ row.bp }}</td>
+                        <td>
+                            <span class="risk-badge {{ 'high-risk' if row.risk == 'HIGH RISK' else 'low-risk' }}">
+                                <i class="fas {{ 'fa-exclamation-triangle' if row.risk == 'HIGH RISK' else 'fa-check-circle' }}"></i>
+                                {{ row.risk }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <a href="/dashboard" class="btn-back">
+            <i class="fas fa-arrow-left"></i> Back to Clinical Dashboard
+        </a>
+    </div>
+
+</body>
+</html>

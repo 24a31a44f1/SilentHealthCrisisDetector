@@ -1,0 +1,188 @@
+/* =========================================
+   1. GLOBAL RESET & VARIABLES
+   ========================================= */
+:root {
+    --primary-blue: #0000CD;        /* MediumBlue for branding */
+    --secondary-blue: #00008B;      /* DarkBlue for depth */
+    --text-dark: #1a2b4b;           /* Professional navy text */
+    --white: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.9);
+    --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   2. HOME BACKGROUND & OVERLAY
+   ========================================= */
+.home-bg {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Soft clinical gradient with a high-quality medical background image */
+    background: linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(230,240,255,0.7) 100%),
+                url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.home-container {
+    max-width: 1100px;
+    width: 100%;
+    z-index: 2;
+}
+
+/* =========================================
+   3. HERO SECTION (Header)
+   ========================================= */
+.hero-section {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.badge-ai {
+    background: var(--primary-blue);
+    color: var(--white);
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    display: inline-block;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 205, 0.3);
+}
+
+.hero-section h1 {
+    font-size: 3.5rem;
+    color: var(--text-dark);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.text-gradient {
+    background: linear-gradient(to right, var(--primary-blue), var(--secondary-blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-section p {
+    font-size: 1.2rem;
+    color: #556a8b;
+    max-width: 750px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* =========================================
+   4. HUB GRID & CARDS
+   ========================================= */
+.hub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 35px;
+    margin-bottom: 50px;
+}
+
+.hub-card {
+    background: var(--glass-bg);
+    padding: 50px 35px;
+    border-radius: 35px;
+    text-decoration: none;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 100, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px); /* Modern frosted glass effect */
+}
+
+.hub-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 25px 50px rgba(0, 0, 139, 0.15);
+}
+
+.icon-orb {
+    width: 90px;
+    height: 90px;
+    background: #eef2ff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    font-size: 2.2rem;
+    color: var(--primary-blue);
+    transition: 0.3s;
+}
+
+.hub-card:hover .icon-orb {
+    background: var(--primary-blue);
+    color: var(--white);
+    transform: scale(1.1);
+}
+
+.hub-card h2 {
+    color: var(--text-dark);
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.hub-card p {
+    color: #6b7c93;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    font-size: 1.05rem;
+}
+
+/* =========================================
+   5. BUTTONS & FOOTER
+   ========================================= */
+.btn-portal {
+    background: var(--primary-blue);
+    color: var(--white);
+    padding: 16px 30px;
+    border-radius: 15px;
+    font-weight: 700;
+    width: 100%;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.hub-card:hover .btn-portal {
+    filter: brightness(1.1);
+    box-shadow: 0 5px 15px rgba(0, 0, 205, 0.2);
+}
+
+.home-footer {
+    text-align: center;
+    color: #8b9bb4;
+    font-size: 0.95rem;
+    padding-top: 20px;
+}
+
+.home-footer i {
+    color: var(--primary-blue);
+    margin-right: 8px;
+}
+
+/* =========================================
+   6. RESPONSIVE DESIGN
+   ========================================= */
+@media (max-width: 768px) {
+    .hero-section h1 { font-size: 2.5rem; }
+    .hero-section p { font-size: 1rem; }
+    .hub-grid { grid-template-columns: 1fr; }
+}

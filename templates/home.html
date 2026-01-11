@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silent Health Crisis Detector | AI Medical Intelligence</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="home-bg">
+
+    <div class="home-overlay"></div> <div class="home-container">
+        <header class="hero-section">
+            <span class="badge-ai"><i class="fas fa-microchip"></i> PREVENTIVE AI MEDICINE</span>
+            <h1>Silent Health <span class="text-gradient">Crisis Detector</span></h1>
+            <p>Empowering individuals and healthcare providers with AI-driven biomarker analysis to identify asymptomatic health risks before they become crises.</p>
+        </header>
+
+        <main class="hub-grid">
+            <a href="/predict" class="hub-card">
+                <div class="icon-orb"><i class="fas fa-user-check"></i></div>
+                <div class="card-content">
+                    <h2>Patient Assessment</h2>
+                    <p>Analyze your age, glucose, cholesterol, and BP to receive an immediate AI risk score and medical advice.</p>
+                    <div class="btn-portal">Analyze My Health <i class="fas fa-arrow-right"></i></div>
+                </div>
+            </a>
+
+            <a href="/login" class="hub-card staff-card">
+                <div class="icon-orb dark-orb"><i class="fas fa-hospital-user"></i></div>
+                <div class="card-content">
+                    <h2>Hospital Portal</h2>
+                    <p>Access the management dashboard for clinical biomarker entry, batch CSV processing, and patient monitoring.</p>
+                    <div class="btn-portal dark-btn">Staff Login <i class="fas fa-lock"></i></div>
+                </div>
+            </a>
+        </main>
+
+        <footer class="home-footer">
+            <p><i class="fas fa-shield-alt"></i> HIPAA Compliant AI Data Processing & Clinical Analysis</p>
+        </footer >
+    </div>
+
+</body>
+</html>

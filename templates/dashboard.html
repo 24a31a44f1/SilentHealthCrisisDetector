@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Dashboard | Patient Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Modern Clinical Theme */
+        :root {
+            --primary-blue: #0000CD;
+            --dark-navy: #1a2b4b;
+            --light-bg: #f4f8ff;
+            --danger: #ff4d4d;
+            --success: #5cb85c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h1 {
+            color: var(--dark-navy);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* 2-Column Grid for Forms */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,139,0.05);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            color: var(--dark-navy);
+        }
+
+        /* Form Styling for 10 Features */
+        .input-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary-blue);
+        }
+
+        .btn-analyze {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .btn-analyze:hover {
+            background: #00008B;
+            transform: translateY(-2px);
+        }
+
+        /* 7-Column Table Design */
+        .table-section {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .blue-header {
+            background: var(--primary-blue);
+            color: white;
+            display: grid;
+            grid-template-columns: 0.6fr 1.4fr 0.6fr 1fr 0.8fr 1.8fr 0.8fr;
+            padding: 18px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .table-row {
+            display: grid;
+            grid-template-columns: 0.6fr 1.4fr 0.6fr 1fr 0.8fr 1.8fr 0.8fr;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+            align-items: center;
+            transition: 0.2s;
+        }
+
+        .table-row:hover {
+            background-color: #f9fbff;
+        }
+
+        .badge {
+            padding: 5px 10px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .high-risk { background: #ffebee; color: var(--danger); }
+        .low-risk { background: #e8f5e9; color: var(--success); }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-delete:hover {
+            color: #cc0000;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1><i class="fas fa-hospital-user"></i> Hospital Management Dashboard</h1>
+
+    <div class="dashboard-grid">
+        <div class="card">
+            <h3><i class="fas fa-user-md"></i> Individual Assessment</h3>
+            <form action="/predict" method="POST">
+                <div class="input-row">
+                    <input type="number" name="age" placeholder="Age" required>
+                    <input type="number" name="weight" placeholder="Weight (kg)" required>
+                </div>
+                
+                <div class="input-row">
+                    <select name="bp" required>
+                        <option value="Normal">Normal BP</option>
+                        <option value="Elevated">Elevated</option>
+                        <option value="High">High BP</option>
+                    </select>
+                    <select name="glucose" required>
+                        <option value="Normal">Normal Glucose</option>
+                        <option value="High">High Glucose</option>
+                    </select>
+                </div>
+
+                <div class="input-row">
+                    <select name="cholesterol" required>
+                        <option value="Normal">Normal Cholesterol</option>
+                        <option value="Borderline">Borderline</option>
+                        <option value="High">High Cholesterol</option>
+                    </select>
+                    <select name="family_diabetes" required>
+                        <option value="No">No Family History</option>
+                        <option value="Yes">Family Diabetes History</option>
+                    </select>
+                </div>
+
+                <div class="input-row">
+                    <select name="smoking" required>
+                        <option value="No">Non-Smoker</option>
+                        <option value="Yes">Smoker</option>
+                    </select>
+                    <select name="drinking" required>
+                        <option value="No">No Alcohol</option>
+                        <option value="Yes">Regular Alcohol</option>
+                    </select>
+                </div>
+
+                <div class="input-row">
+                    <select name="exercise" required>
+                        <option value="Rarely">Rarely Exercise</option>
+                        <option value="Regularly (30m+ daily)">Regular Exercise</option>
+                    </select>
+                    <select name="diet" required>
+                        <option value="Poor">Poor Diet</option>
+                        <option value="Healthy / Balanced">Healthy Diet</option>
+                    </select>
+                </div>
+
+                <textarea name="user_feeling" placeholder="Enter patient notes or how they feel today..." rows="2"></textarea>
+                
+                <button type="submit" class="btn-analyze">ANALYZE PATIENT</button>
+            </form>
+        </div>
+
+        <div class="card" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+            <i class="fas fa-file-csv fa-4x" style="color: #ccc; margin-bottom: 15px;"></i>
+            <h3>Batch Records</h3>
+            <p style="color: #777; font-size: 14px; margin-bottom: 20px;">Upload a CSV file with 10 feature columns to process multiple patients at once.</p>
+            <form action="/upload" method="POST" enctype="multipart/form-data" style="width: 100%;">
+                <input type="file" name="file" accept=".csv" required style="margin-bottom: 15px; border: 2px dashed #ddd; padding: 20px;">
+                <button type="submit" class="btn-analyze" style="background: #333;">PROCESS DATASET</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="table-section">
+        <div class="blue-header">
+            <div>ID</div>
+            <div>Date/Time</div>
+            <div>Age</div>
+            <div>Risk Level</div>
+            <div>Prob %</div>
+            <div>Patient Notes</div>
+            <div>Action</div>
+        </div>
+
+        {% for p in patients %}
+        <div class="table-row">
+            <div>#{{ p[0] }}</div>
+            <div style="font-size: 12px; color: #666;">{{ p[7] }}</div>
+            <div>{{ p[1] }}</div>
+            <div>
+                <span class="badge {% if 'HIGH' in p[3] %}high-risk{% else %}low-risk{% endif %}">
+                    {{ p[3] }}
+                </span>
+            </div>
+            <div style="font-weight: bold;">{{ p[4] }}%</div>
+            <div style="font-style: italic; font-size: 13px; color: #555;">{{ p[5] }}</div>
+            <div>
+                <form action="{{ url_for('delete_record', patient_id=p[0]) }}" method="POST" onsubmit="return confirm('Delete this patient record?')">
+                    <button type="submit" class="btn-delete"><i class="fas fa-trash-alt"></i></button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>

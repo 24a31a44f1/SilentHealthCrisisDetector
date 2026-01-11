@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Assessment Result | Silent Health Crisis Detector</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #d1eeff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .result-card {
+            background: #E0F7FA;
+            max-width: 700px;
+            width : 100%;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,139,0.1);
+            text-align: center;
+        }
+        .risk-high { color: #d9534f; }
+        .risk-medium { color: #f0ad4e; }
+        .risk-low { color: #5cb85c; }
+        
+        .prob-circle {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin: 15px 0;
+        }
+        .context-section {
+            text-align: left;
+            background: #eef2ff;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border-left: 6px solid #0000CD;
+        }
+        .recommendations {
+            text-align: left;
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 20px;
+            margin-top: 10px;
+        }
+        .recommendations ul { padding-left: 20px; }
+        .recommendations li { margin-bottom: 10px; color: #333; }
+        
+        .btn-back {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 18px 40px;
+            background: #0000CD;
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-back:hover { background: #00008B; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+<div class="result-card">
+    <h1>Health Risk Assessment</h1>
+    <h2 class="{{ color_class }}">{{ prediction_text }}</h2>
+    
+    <div class="prob-circle {{ color_class }}">
+        {{ probability }}%
+    </div>
+    <p>Probability score based on AI-processed metrics.</p>
+
+    <div class="context-section">
+        <h3><i class="fas fa-notes-medical"></i> Patient Context</h3>
+        <p><strong>Feeling Today:</strong> {{ user_feeling }}</p>
+        <p><strong>Family Diabetes History:</strong> {{ family_history }}</p>
+    </div>
+
+    <div class="recommendations">
+        <h3><i class="fas fa-clipboard-check"></i> Personalized Recommendations</h3>
+        <ul>
+            {% for rec in recommendations %}
+                <li>{{ rec }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <a href="/predict" class="btn-back"><i class="fas fa-redo"></i> Perform New Assessment</a>
+</div>
+
+</body>
+</html>

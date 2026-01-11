@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Individual Assessment | Silent Health Crisis Detector</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f4f8ff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .centered-container {
+            width: 100%;
+            max-width: 900px;
+            padding: 20px;
+        }
+
+        .assessment-card {
+            background: #ffffff;
+            padding: 50px;
+            border-radius: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 139, 0.1);
+            border-top: 10px solid #0000CD;
+            text-align: center;
+        }
+
+        .header-content h1 {
+            color: #00008B;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        .metric-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .metric-group label {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #00008B;
+            font-size: 1.1rem;
+        }
+
+        .metric-group input, .metric-group select, .metric-group textarea {
+            padding: 14px;
+            border: 2px solid #e1e8f0;
+            border-radius: 15px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .metric-group input:focus, .metric-group select:focus, .metric-group textarea:focus {
+            border-color: #0000CD;
+        }
+
+        .action-button {
+            width: 100%;
+            margin-top: 30px;
+            padding: 20px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            border-radius: 18px;
+            background-color: #0000CD;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .action-button:hover {
+            background-color: #00008B;
+            transform: scale(1.02);
+        }
+
+        /* Full width for text areas and wide selectors */
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 768px) {
+            .metrics-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="centered-container">
+    <div class="assessment-card">
+        <div class="header-content">
+            <h1><i class="fas fa-user-md"></i> Individual Health Assessment</h1>
+            <p>Please provide your current health metrics for an AI-driven risk evaluation.</p>
+        </div>
+
+        <form action="/predict" method="POST">
+            <div class="metrics-grid">
+                
+                <div class="metric-group">
+                    <label><i class="fas fa-calendar-alt"></i> Age</label>
+                    <input type="number" name="age" placeholder="e.g. 45" required>
+                </div>
+
+                <div class="metric-group">
+                    <label><i class="fas fa-weight"></i> Weight (kg)</label>
+                    <input type="number" name="weight" placeholder="e.g. 70" required>
+                </div>
+
+                <div class="metric-group">
+                    <label><i class="fas fa-heartbeat"></i> Blood Pressure</label>
+                    <select name="bp" required>
+                        <option value="Normal">Normal</option>
+                        <option value="Elevated">Elevated</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+
+                <div class="metric-group">
+                    <label><i class="fas fa-tint"></i> Glucose Level</label>
+                    <select name="glucose" required>
+                        <option value="Normal">Normal</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+
+                <div class="metric-group">
+                    <label><i class="fas fa-vial"></i> Cholesterol Level</label>
+                    <select name="cholesterol" required>
+                        <option value="Normal">Normal</option>
+                        <option value="Borderline">Borderline</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+
+                <div class="metric-group">
+                    <label><i class="fas fa-smoking"></i> Smoking Status</label>
+                    <select name="smoking" required>
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+                </div>
+
+                <div class="metric-group">
+                    <label><i class="fas fa-glass-whiskey"></i> Alcohol Consumption</label>
+                    <select name="drinking" required>
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+                </div>
+
+                <div class="metric-group">
+                    <label><i class="fas fa-running"></i> Physical Activity</label>
+                    <select name="exercise" required>
+                        <option value="Rarely">Rarely</option>
+                        <option value="Regularly (30m+ daily)">Regularly (30m+ daily)</option>
+                    </select>
+                </div>
+
+                <div class="metric-group">
+                    <label><i class="fas fa-apple-alt"></i> Diet Quality</label>
+                    <select name="diet" required>
+                        <option value="Poor">Poor</option>
+                        <option value="Healthy / Balanced">Healthy / Balanced</option>
+                    </select>
+                </div>
+
+                <div class="metric-group">
+                    <label><i class="fas fa-users"></i> Family Diabetes History</label>
+                    <select name="family_diabetes" required>
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+                </div>
+
+                <div class="metric-group full-width">
+                    <label><i class="fas fa-pen"></i> How do you feel today?</label>
+                    <textarea name="user_feeling" rows="3" placeholder="Describe any current symptoms or general wellbeing..." required></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="action-button">
+                Generate Risk Assessment <i class="fas fa-chevron-right"></i>
+            </button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
