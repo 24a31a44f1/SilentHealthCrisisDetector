@@ -18,8 +18,8 @@
         }
         .result-card {
             background: #E0F7FA;
-            max-width: 700px;
-            width : 100%;
+            max-width: 800px;
+            width: 100%;
             padding: 40px;
             border-radius: 30px;
             box-shadow: 0 15px 40px rgba(0,0,139,0.1);
@@ -52,18 +52,53 @@
         .recommendations ul { padding-left: 20px; }
         .recommendations li { margin-bottom: 10px; color: #333; }
         
+        /* Clinical Biomarker Table for Doctor View */
+        .clinical-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .clinical-table th, .clinical-table td {
+            border: 1px solid #cbd5e0;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        .clinical-table th {
+            background-color: #0000CD;
+            color: white;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
         .btn-back {
             display: inline-block;
-            margin-top: 30px;
-            padding: 18px 40px;
+            padding: 15px 30px;
             background: #0000CD;
             color: white;
             text-decoration: none;
             border-radius: 12px;
             font-weight: bold;
             transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
         }
         .btn-back:hover { background: #00008B; transform: translateY(-2px); }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .result-card { box-shadow: none; border: none; max-width: 100%; }
+            .action-buttons { display: none; }
+        }
     </style>
 </head>
 <body>
@@ -77,11 +112,53 @@
     </div>
     <p>Probability score based on AI-processed metrics.</p>
 
-    <div class="context-section">
-        <h3><i class="fas fa-notes-medical"></i> Patient Context</h3>
-        <p><strong>Feeling Today:</strong> {{ user_feeling }}</p>
-        <p><strong>Family Diabetes History:</strong> {{ family_history }}</p>
-    </div>
+    {% if is_doctor %}
+        <!-- DOCTOR VIEW: Detailed Clinical Biomarkers Table -->
+        <div class="context-section">
+            <h3><i class="fas fa-microscope"></i> Clinical Biomarker Diagnostic Report</h3>
+            <table class="clinical-table">
+                <thead>
+                    <tr>
+                        <th>Metric / Biomarker</th>
+                        <th>Recorded Input Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Age / Weight</strong></td>
+                        <td>{{ age }} yrs / {{ weight }} kg</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Systolic Blood Pressure</strong></td>
+                        <td>{{ bp }} mmHg</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fasting Blood Glucose</strong></td>
+                        <td>{{ glucose }} mg/dL</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total Serum Cholesterol</strong></td>
+                        <td>{{ cholesterol }} mg/dL</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Family Diabetes History</strong></td>
+                        <td>{{ family_history }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Physician Clinical Notes</strong></td>
+                        <td>{{ user_feeling }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <!-- PATIENT VIEW: Simple Context -->
+        <div class="context-section">
+            <h3><i class="fas fa-notes-medical"></i> Patient Context</h3>
+            <p><strong>Feeling Today:</strong> {{ user_feeling }}</p>
+            <p><strong>Family Diabetes History:</strong> {{ family_history }}</p>
+        </div>
+    {% endif %}
 
     <div class="recommendations">
         <h3><i class="fas fa-clipboard-check"></i> Personalized Recommendations</h3>
@@ -92,7 +169,15 @@
         </ul>
     </div>
 
-    <a href="/predict" class="btn-back"><i class="fas fa-redo"></i> Perform New Assessment</a>
+    <!-- Actions Based on View -->
+    <div class="action-buttons">
+        {% if is_doctor %}
+            <a href="/dashboard" class="btn-back"><i class="fas fa-arrow-left"></i> Return to Dashboard</a>
+            <button onclick="window.print()" class="btn-back" style="background: #333;"><i class="fas fa-print"></i> Print PDF Report</button>
+        {% else %}
+            <a href="/predict" class="btn-back"><i class="fas fa-redo"></i> Perform New Assessment</a>
+        {% endif %}
+    </div>
 </div>
 
 </body>

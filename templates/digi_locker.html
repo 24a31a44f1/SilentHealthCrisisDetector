@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digi Health Pocket | Patient Locker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0000CD;
+            --dark-navy: #1a2b4b;
+            --bg-color: #d1eeff;
+            --card-bg: #ffffff;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: var(--bg-color); 
+            margin: 0; 
+            padding: 30px 15px; 
+            color: #2d3748;
+        }
+
+        .locker-card { 
+            max-width: 850px; 
+            margin: auto; 
+            background: var(--card-bg); 
+            border-radius: 20px; 
+            padding: 30px; 
+            box-shadow: 0 10px 30px rgba(0,0,139,0.15); 
+            border: 1px solid #e2e8f0;
+        }
+
+        .profile-header { 
+            background: var(--dark-navy); 
+            color: white; 
+            padding: 25px; 
+            border-radius: 16px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 4px solid var(--primary-blue);
+        }
+
+        .profile-header h2 {
+            margin: 0;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-details {
+            margin-top: 8px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* 📤 UPLOAD SECTION STYLES */
+        .upload-card {
+            background: #f8fafc;
+            border: 2px dashed #a5b4fc;
+            border-radius: 16px;
+            padding: 22px;
+            margin-top: 25px;
+            transition: 0.3s;
+        }
+
+        .upload-card:hover {
+            border-color: var(--primary-blue);
+            background: #f1f5f9;
+        }
+
+        .upload-card h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: var(--dark-navy);
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .form-grid input, .form-grid button {
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .form-grid input:focus {
+            border-color: var(--primary-blue);
+        }
+
+        .btn-upload-submit {
+            background: var(--primary-blue);
+            color: white;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            grid-column: 1 / -1;
+            padding: 12px !important;
+            transition: 0.3s;
+        }
+
+        .btn-upload-submit:hover {
+            background: #00008B;
+        }
+
+        .timeline { 
+            margin-top: 30px; 
+        }
+
+        .timeline h3 {
+            color: var(--dark-navy);
+            font-size: 18px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .record-item { 
+            border-left: 4px solid var(--primary-blue); 
+            background: #f8fafc; 
+            padding: 20px; 
+            border-radius: 12px; 
+            margin-bottom: 20px; 
+            border-top: 1px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            position: relative;
+        }
+
+        .record-date { 
+            font-size: 12px; 
+            font-weight: bold; 
+            color: #64748b; 
+            margin-bottom: 5px;
+        }
+
+        .hospital-title {
+            margin: 5px 0 10px 0;
+            color: var(--dark-navy);
+            font-size: 16px;
+        }
+
+        .hospital-tag { 
+            background: #e0e7ff; 
+            color: var(--primary-blue); 
+            padding: 4px 10px; 
+            border-radius: 6px; 
+            font-size: 12px; 
+            font-weight: 600; 
+            margin-left: 8px;
+        }
+
+        .action-btns {
+            float: right;
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-print { 
+            background: var(--primary-blue); 
+            color: white; 
+            padding: 8px 14px; 
+            border-radius: 8px; 
+            text-decoration: none; 
+            font-size: 12px; 
+            font-weight: bold;
+            border: none; 
+            cursor: pointer; 
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-view {
+            background: #16a34a;
+        }
+
+        .btn-view:hover {
+            background: #15803d;
+        }
+
+        .btn-print:hover {
+            background: #00008B;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+
+        .btn-nav {
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .btn-home {
+            background: #e2e8f0;
+            color: var(--dark-navy);
+        }
+
+        .btn-logout {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .locker-card { box-shadow: none; border: none; }
+            .action-btns, .upload-card, .nav-buttons { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="locker-card">
+    <!-- Patient Profile Header -->
+    <div class="profile-header">
+        <div>
+            <h2><i class="fas fa-id-card-alt"></i> Digital Health Locker</h2>
+            <div class="profile-details">
+                <strong>Patient Name:</strong> {{ user.name }} &nbsp;|&nbsp; 
+                <strong>Blood Group:</strong> {{ user.blood_group }} &nbsp;|&nbsp; 
+                <strong>Age:</strong> {{ user.age }} yrs
+            </div>
+        </div>
+        <i class="fas fa-user-shield fa-2x" style="opacity: 0.8;"></i>
+    </div>
+
+    <!-- 📤 NEW: PATIENT UPLOAD SECTION -->
+    <div class="upload-card">
+        <h3><i class="fas fa-file-medical"></i> Add / Upload Hospital Record</h3>
+        <form action="/upload_patient_report" method="POST" enctype="multipart/form-data" class="form-grid">
+            <input type="text" name="hospital_name" placeholder="Hospital Name (e.g., Apollo)" required>
+            <input type="text" name="doctor_name" placeholder="Doctor Name" required>
+            <input type="date" name="visit_date" required>
+            <input type="text" name="diagnosis" placeholder="Diagnosis / Reason for visit" required>
+            <input type="text" name="prescriptions" placeholder="Prescription / Medicines given">
+            <input type="file" name="report_file" accept=".pdf,.png,.jpg,.jpeg" required style="background: white;">
+            <button type="submit" class="btn-upload-submit">
+                <i class="fas fa-cloud-upload-alt"></i> Upload & Save to Digi Pocket
+            </button>
+        </form>
+    </div>
+
+    <!-- Timeline Records -->
+    <div class="timeline">
+        <h3><i class="fas fa-history"></i> Medical Visit History & Clinical Reports</h3>
+        
+        {% if records %}
+            {% for rec in records %}
+            <div class="record-item">
+                <div class="action-btns">
+                    {% if rec[7] %}
+                        <a href="{{ rec[7] }}" target="_blank" class="btn-print btn-view"><i class="fas fa-eye"></i> View Attachment</a>
+                    {% endif %}
+                    <button onclick="window.print()" class="btn-print"><i class="fas fa-file-pdf"></i> Download Report</button>
+                </div>
+
+                <div class="record-date"><i class="far fa-calendar-alt"></i> Visit Date: {{ rec[2] }}</div>
+                <h4 class="hospital-title"><i class="fas fa-hospital"></i> {{ rec[0] }} <span class="hospital-tag">Doctor: {{ rec[1] }}</span></h4>
+                <p style="margin: 6px 0; font-size: 14px;"><strong>Diagnosis / Risk Level:</strong> {{ rec[3] }} (Risk Index: {{ rec[5] }}%)</p>
+                <p style="margin: 6px 0; font-size: 13px; color: #475569;"><strong>Prescriptions:</strong> {{ rec[6] }}</p>
+            </div>
+            {% endfor %}
+        {% else %}
+            <!-- Demo Records for Presentation -->
+            <div class="record-item">
+                <div class="action-btns">
+                    <button onclick="window.print()" class="btn-print"><i class="fas fa-file-pdf"></i> Download Report</button>
+                </div>
+                <div class="record-date"><i class="far fa-calendar-alt"></i> Visit Date: 12 May 2026</div>
+                <h4 class="hospital-title"><i class="fas fa-hospital"></i> Apollo Hospitals <span class="hospital-tag">Dr. S. Sharma (Cardiology)</span></h4>
+                <p style="margin: 6px 0; font-size: 14px;"><strong>Diagnosis:</strong> Asymptomatic Hypertension & Glucose Risk Assessment (Low Risk)</p>
+                <p style="margin: 6px 0; font-size: 13px; color: #475569;"><strong>Prescription:</strong> Amlodipine 5mg (Once daily), Low-sodium Diet Plan</p>
+            </div>
+
+            <div class="record-item">
+                <div class="action-btns">
+                    <button onclick="window.print()" class="btn-print"><i class="fas fa-file-pdf"></i> Download Report</button>
+                </div>
+                <div class="record-date"><i class="far fa-calendar-alt"></i> Visit Date: 10 Jan 2026</div>
+                <h4 class="hospital-title"><i class="fas fa-hospital"></i> Yashoda Health City <span class="hospital-tag">Dr. V. Verma (Endocrinology)</span></h4>
+                <p style="margin: 6px 0; font-size: 14px;"><strong>Diagnosis:</strong> Routine HbA1c Metabolic Screening</p>
+                <p style="margin: 6px 0; font-size: 13px; color: #475569;"><strong>Prescription:</strong> Metformin 500mg, Regular 30-min brisk walk</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-buttons">
+        <a href="/" class="btn-nav btn-home"><i class="fas fa-home"></i> Back to Home</a>
+        <a href="/patient_login" class="btn-nav btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+</div>
+
+</body>
+</html>

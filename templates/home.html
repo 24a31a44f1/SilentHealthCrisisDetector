@@ -9,23 +9,37 @@
 </head>
 <body class="home-bg">
 
-    <div class="home-overlay"></div> <div class="home-container">
+    <div class="home-overlay"></div> 
+    <div class="home-container">
         <header class="hero-section">
             <span class="badge-ai"><i class="fas fa-microchip"></i> PREVENTIVE AI MEDICINE</span>
             <h1>Silent Health <span class="text-gradient">Crisis Detector</span></h1>
             <p>Empowering individuals and healthcare providers with AI-driven biomarker analysis to identify asymptomatic health risks before they become crises.</p>
         </header>
 
-        <main class="hub-grid">
+        <main class="hub-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+            
+            <!-- CARD 1: Instant Quick Assessment -->
             <a href="/predict" class="hub-card">
                 <div class="icon-orb"><i class="fas fa-user-check"></i></div>
                 <div class="card-content">
-                    <h2>Patient Assessment</h2>
-                    <p>Analyze your age, glucose, cholesterol, and BP to receive an immediate AI risk score and medical advice.</p>
+                    <h2>Quick Assessment</h2>
+                    <p>Analyze your age, glucose, cholesterol, and BP to receive an immediate AI risk score without login.</p>
                     <div class="btn-portal">Analyze My Health <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
 
+            <!-- CARD 2: Patient Portal & Digi Pocket (NEW) -->
+            <a href="/patient_login" class="hub-card" style="border-top: 4px solid #0000CD;">
+                <div class="icon-orb" style="background: #e0e7ff; color: #0000CD;"><i class="fas fa-id-card-alt"></i></div>
+                <div class="card-content">
+                    <h2>Patient Digi Pocket</h2>
+                    <p>Login to access your personalized Digital Health Locker, past hospital visit history, and lab reports.</p>
+                    <div class="btn-portal" style="background: #0000CD; color: white;">Patient Login <i class="fas fa-sign-in-alt"></i></div>
+                </div>
+            </a>
+
+            <!-- CARD 3: Hospital & Doctor Portal -->
             <a href="/login" class="hub-card staff-card">
                 <div class="icon-orb dark-orb"><i class="fas fa-hospital-user"></i></div>
                 <div class="card-content">
@@ -34,11 +48,12 @@
                     <div class="btn-portal dark-btn">Staff Login <i class="fas fa-lock"></i></div>
                 </div>
             </a>
+
         </main>
 
         <footer class="home-footer">
             <p><i class="fas fa-shield-alt"></i> HIPAA Compliant AI Data Processing & Clinical Analysis</p>
-        </footer >
+        </footer>
     </div>
 
 </body>

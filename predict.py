@@ -1,45 +1,42 @@
-import pickle
-import numpy as np
-import os
+import pickle, numpy as np, os
 
-# ----------------- LOAD MODEL & SCALER -----------------
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-
 with open(os.path.join(BASE_DIR, 'model', 'health_prediction_model.pkl'), 'rb') as f:
     model = pickle.load(f)
-
 with open(os.path.join(BASE_DIR, 'model', 'scaler.pkl'), 'rb') as f:
     scaler = pickle.load(f)
 
-# ----------------- PREDICTION FUNCTION -----------------
+def convert_bp(val):
+    try:
+        num = float(val)
+        return int(num) if num <= 2 else (0 if num < 120 else (1 if num < 130 else 2))
+    except:
+        return 1 if "elevat" in str(val).lower() else (2 if "high" in str(val).lower() else 0)
+
+def convert_glucose(val):
+    try:
+        num = float(val)
+        return int(num) if num <= 1 else (0 if num < 100 else 1)
+    except:
+        return 1 if any(x in str(val).lower() for x in ["high", "diabet"]) else 0
+
+def convert_cholesterol(val):
+    try:
+        num = float(val)
+        return int(num) if num <= 2 else (0 if num < 200 else (1 if num < 240 else 2))
+    except:
+        return 1 if "border" in str(val).lower() else (2 if "high" in str(val).lower() else 0)
+
+def convert_binary(val):
+    return 1 if str(val).strip().lower() in ["1", "yes", "y", "true", "regularly (30m+ daily)", "healthy / balanced"] else 0
+
 def predict_individual(age, weight, bp, glucose, cholesterol, smoking, drinking, exercise, diet, family_diabetes):
-    """
-    Predict health risk with 10 features to match the Scaler.
-    """
-    # Convert 'Yes'/'No' to 1/0 for the 10th feature
-    fam_hist = 1 if family_diabetes == "Yes" else 0
-
-    # Feature array (MUST HAVE 10 ELEMENTS)
-    # Order: [age, weight, bp, glucose, cholesterol, smoking, drinking, exercise, diet, fam_hist]
-    features = np.array([[age, weight, bp, glucose, cholesterol, smoking, drinking, exercise, diet, fam_hist]])
-
-    # Scale features (This will now work because it receives 10 inputs)
-    features_scaled = scaler.transform(features)
-
-    # Predict probability
-    prob_high = model.predict_proba(features_scaled)[0][1]
-
-    if prob_high >= 0.50:
-        risk = "HIGH RISK ⚠️"
-    elif prob_high >= 0.25:
-        risk = "MEDIUM RISK ⚠️"
-    else:
-        risk = "LOW RISK ✅"
-
+    features = np.array([[
+        float(age), float(weight),
+        convert_bp(bp), convert_glucose(glucose), convert_cholesterol(cholesterol),
+        convert_binary(smoking), convert_binary(drinking), convert_binary(exercise), convert_binary(diet),
+        convert_binary(family_diabetes)
+    ]])
+    prob_high = model.predict_proba(scaler.transform(features))[0][1]
+    risk = "HIGH RISK ⚠️" if prob_high >= 0.75 else ("MEDIUM RISK ⚠️" if prob_high >= 0.45 else "LOW RISK ✅")
     return risk, round(prob_high * 100, 2)
-
-# ----------------- EXAMPLE TEST -----------------
-if __name__ == "__main__":
-    # Ensure you pass 10 arguments now
-    risk, prob = predict_individual(50, 80, 1, 1, 2, 0, 0, 1, 1, "Yes")
-    print(f"Predicted Risk: {risk}, Probability: {prob}%")
